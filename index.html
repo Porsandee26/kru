@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตารางสอน หลักสูตรครูสมาธิ รุ่นที่ 56</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF5E9;
+    --paper-2:#F3ECDB;
+    --ink:#2C2417;
+    --ink-soft:#5B4E3B;
+    --maroon:#7A2A2A;
+    --maroon-deep:#5A1F1F;
+    --gold:#B8863B;
+    --gold-light:#E4C888;
+    --line:#DDD0AF;
+    --live:#2F6B4F;
+    --live-bg:#E7F0E9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Sarabun',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* subtle woven paper texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184,134,59,0.06), transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(122,42,42,0.05), transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header{
+    position:relative;
+    padding:52px 24px 40px;
+    text-align:center;
+    background:linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+    color:var(--gold-light);
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:6px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 14px, transparent 14px 28px);
+    opacity:0.55;
+  }
+  .eyebrow{
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold);
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  h1{
+    font-family:'Noto Serif Thai',serif;
+    font-weight:700;
+    font-size:clamp(24px,4vw,38px);
+    margin:0 0 10px;
+    color:#FBF0DA;
+    line-height:1.35;
+  }
+  .subtitle{
+    font-size:14px;
+    color:#D9BE93;
+    max-width:520px;
+    margin:0 auto;
+    line-height:1.6;
+  }
+
+  .stats-bar{
+    max-width:920px;
+    margin:-28px auto 0;
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 10px 30px -12px rgba(90,31,31,0.35);
+  }
+  .stat{
+    background:var(--paper);
+    padding:16px 10px;
+    text-align:center;
+  }
+  .stat b{
+    display:block;
+    font-family:'Noto Serif Thai',serif;
+    font-size:22px;
+    color:var(--maroon);
+  }
+  .stat span{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+
+  main{
+    max-width:920px;
+    margin:0 auto;
+    padding:40px 20px 80px;
+    position:relative;
+    z-index:1;
+  }
+
+  .search-wrap{
+    position:sticky;
+    top:14px;
+    z-index:10;
+    margin-bottom:28px;
+  }
+  .search-box{
+    position:relative;
+    background:#fff;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    box-shadow:0 6px 20px -10px rgba(44,36,23,0.25);
+    display:flex;
+    align-items:center;
+    padding:4px 4px 4px 16px;
+    gap:8px;
+  }
+  .search-box svg{flex:none; color:var(--maroon);}
+  .search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    font-family:'Sarabun',sans-serif;
+    font-size:15.5px;
+    padding:12px 4px;
+    background:transparent;
+    color:var(--ink);
+    min-width:0;
+  }
+  .search-box input::placeholder{color:#B3A385;}
+  .clear-btn{
+    border:none;
+    background:var(--paper-2);
+    color:var(--ink-soft);
+    width:30px;height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+    display:none;
+    flex:none;
+    align-items:center;
+    justify-content:center;
+  }
+  .clear-btn.show{display:flex;}
+  .filter-row{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    font-size:12.5px;
+    padding:6px 13px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:.15s;
+    user-select:none;
+  }
+  .chip:hover{border-color:var(--gold);}
+  .chip.active{
+    background:var(--maroon);
+    border-color:var(--maroon);
+    color:#fff;
+  }
+
+  .result-count{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:0 0 18px 4px;
+  }
+  .result-count b{color:var(--maroon);}
+
+  .month-label{
+    font-family:'Noto Serif Thai',serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin:32px 4px 12px;
+    padding-bottom:6px;
+    border-bottom:1px dashed var(--line);
+  }
+  .month-label:first-of-type{margin-top:0;}
+
+  .day-group{
+    margin-bottom:18px;
+  }
+  .day-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    padding:0 4px 8px;
+  }
+  .day-head .date{
+    font-family:'Noto Serif Thai',serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--maroon);
+  }
+  .day-head .rule{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .session{
+    display:grid;
+    grid-template-columns:96px 1fr auto;
+    gap:14px;
+    align-items:start;
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:3px solid var(--gold);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:8px;
+    transition:.15s;
+  }
+  .session:hover{
+    box-shadow:0 8px 20px -12px rgba(44,36,23,0.3);
+    transform:translateY(-1px);
+  }
+  .session.live{border-left-color:var(--live);}
+  .session .time{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding-top:2px;
+    white-space:nowrap;
+  }
+  .session .topic{
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .session .topic .code{
+    display:inline-block;
+    font-family:'Noto Serif Thai',serif;
+    font-size:11px;
+    font-weight:700;
+    color:var(--maroon);
+    background:var(--paper-2);
+    border-radius:5px;
+    padding:1px 6px;
+    margin-right:7px;
+    vertical-align:middle;
+  }
+  .session .teacher{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:5px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+  }
+  .session .meta{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:6px;
+  }
+  .badge{
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    padding:3px 9px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .badge.live{
+    background:var(--live-bg);
+    color:var(--live);
+  }
+  .badge.tape{
+    background:var(--paper-2);
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  mark{
+    background:var(--gold-light);
+    color:var(--maroon-deep);
+    border-radius:3px;
+    padding:0 2px;
+  }
+
+  .teacher-panel{
+    display:none;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:22px;
+    box-shadow:0 6px 20px -12px rgba(44,36,23,0.2);
+  }
+  .teacher-panel.open{display:block;}
+  .teacher-panel-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+    padding-bottom:10px;
+    border-bottom:1px dashed var(--line);
+  }
+  .teacher-panel-head #teacherPanelCount{color:var(--maroon); font-weight:600;}
+  .teacher-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:8px;
+    max-height:340px;
+    overflow-y:auto;
+  }
+  .teacher-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    padding:9px 12px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--paper);
+    cursor:pointer;
+    font-size:13px;
+    color:var(--ink);
+    transition:.12s;
+  }
+  .teacher-item:hover{
+    border-color:var(--gold);
+    background:var(--paper-2);
+  }
+  .teacher-item.selected{
+    background:var(--maroon);
+    border-color:var(--maroon);
+    color:#fff;
+  }
+  .teacher-item .n{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    background:#fff;
+    border-radius:10px;
+    padding:1px 7px;
+    flex:none;
+  }
+  .teacher-item.selected .n{
+    color:var(--maroon);
+  }
+  .active-teacher-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--live-bg);
+    border:1px solid #BFDBC9;
+    border-radius:10px;
+    padding:10px 14px;
+    margin-bottom:16px;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .active-teacher-name{
+    font-weight:700;
+    color:var(--maroon);
+    font-family:'Noto Serif Thai',serif;
+  }
+  .active-teacher-bar button{
+    margin-left:auto;
+    border:none;
+    background:#fff;
+    border-radius:16px;
+    padding:5px 12px;
+    font-size:12px;
+    cursor:pointer;
+    color:var(--ink-soft);
+  }
+
+  .empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--ink-soft);
+  }
+  .empty-state svg{color:var(--line); margin-bottom:12px;}
+  .empty-state p{font-size:14.5px; margin:0;}
+
+  @media (max-width:560px){
+    .session{grid-template-columns:1fr; gap:6px;}
+    .session .meta{flex-direction:row; align-items:center;}
+    .session .time{padding-top:0;}
+    .stats-bar{grid-template-columns:repeat(2,1fr);}
+  }
+
+  footer{
+    text-align:center;
+    padding:24px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    opacity:0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .session{transition:none;}
+    .session:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">สถาบันพลังจิตตานุภาพ สาขา 58 · วัดสิริกาญจนาราม</div>
+  <h1>ตารางเรียน–สอน หลักสูตรครูสมาธิ<br>รุ่นที่ 56 ภาคเสาร์–อาทิตย์</h1>
+  <div class="subtitle">ค้นหาหัวข้อบรรยายหรือชื่ออาจารย์ผู้สอน เพื่อดูวันเวลาและรายละเอียดการเรียนการสอนตลอดหลักสูตร</div>
+</header>
+
+<div class="stats-bar" id="statsBar"></div>
+
+<main>
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="พิมพ์ชื่ออาจารย์ หรือหัวข้อบรรยาย...">
+      <button class="clear-btn" id="clearBtn">✕</button>
+    </div>
+    <div class="filter-row">
+      <div class="chip active" data-filter="all">ทั้งหมด</div>
+      <div class="chip" data-filter="live">LIVE เท่านั้น</div>
+      <div class="chip" data-filter="teacher">มีอาจารย์สอน</div>
+      <div class="chip" id="teacherToggle">📋 ตารางรายชื่ออาจารย์</div>
+    </div>
+  </div>
+
+  <div class="teacher-panel" id="teacherPanel">
+    <div class="teacher-panel-head">
+      <span>เลือกอาจารย์เพื่อดูตารางสอนของท่าน</span>
+      <span id="teacherPanelCount"></span>
+    </div>
+    <div class="teacher-grid" id="teacherGrid"></div>
+  </div>
+
+  <div class="active-teacher-bar" id="activeTeacherBar" style="display:none;">
+    <span>กำลังดูตารางของ:</span>
+    <span class="active-teacher-name" id="activeTeacherName"></span>
+    <button id="clearTeacherBtn">✕ ล้าง</button>
+  </div>
+
+  <div class="result-count" id="resultCount"></div>
+  <div id="results"></div>
+</main>
+
+<footer>จัดทำจากไฟล์ตารางสอนต้นฉบับ · สถาบันพลังจิตตานุภาพ สาขา 58</footer>
+
+<script>
+const DATA = [{"date":"อา. 16 ส.ค.69","time":"09.00 - 11.30 น.","topic":"พิธีปฐมนิเทศ","tape":"","teacher":"","live":true},{"date":"ส. 22 ส.ค.69","time":"09.00 - 09.30 น.","topic":"จุดประสงค์ของการทำสมาธิ","tape":"23.32","teacher":"","live":true},{"date":"ส. 22 ส.ค.69","time":"12.30 - 13.00 น.","topic":"1.1.01 อิริยาบถ - ยืน - เดิน - นั่ง - นอน","tape":"28.46","teacher":"อ. อิทธิมนต์ อ่าวสินธุ์ศิริ","live":false},{"date":"ส. 22 ส.ค.69","time":"15.00 - 15.30 น.","topic":"1.1.02 อาการ - กิริยา","tape":"40.3","teacher":"อ. กมลวรรณ ศรีละมุล","live":false},{"date":"อา. 23 ส.ค.69","time":"09.00 -09.30 น.","topic":"1.1.03 สถานที่ - บริเวณ","tape":"43.53","teacher":"อ. กองแก้ว สรวมนาม","live":false},{"date":"อา. 23 ส.ค.69","time":"13.00 - 13.30 น.","topic":"1.1.04 ชุมชน - ปาไม้ - ภูเขา","tape":"44.36","teacher":"อ. นีรนารถ โรจน์รัตนพล","live":false},{"date":"อา. 23 ส.ค.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 29 ส.ค.69","time":"09.00 - 09.30 น.","topic":"1.1.05 อากาศ - หนาว - ร้อน","tape":"35.11","teacher":"อ. สัณณ์ภณ ตะพังพินิจการ","live":false},{"date":"ส. 29 ส.ค.69","time":"12.30 - 13.00 น.","topic":"1.1.06 เวลา","tape":"39.07","teacher":"อ. พรทัศน์ สมัครราช","live":false},{"date":"ส. 29 ส.ค.69","time":"15.00 - 15.30 น.","topic":"1.2.01 ความตั้งใจ","tape":"31.48","teacher":"อ. งามวิภา ศิวพัสธนรัฐฐ์","live":false},{"date":"อา. 30 ส.ค.69","time":"09.00 -09.30 น.","topic":"1.2.02 ความวางใจ","tape":"44.42","teacher":"อ. ภัคศิฏ์กาญจน์ วุฒิประสิทธิ์","live":false},{"date":"อา. 30 ส.ค.69","time":"13.00 - 13.30 น.","topic":"1.2.03 การบริกรรม","tape":"37.18","teacher":"อ. กลย์ทิส วงศ์โสภณศิริ","live":false},{"date":"อา. 30 ส.ค.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 5 ก.ย.69","time":"09.00 - 09.30 น.","topic":"1.2.04 เริ่มต้นการกำหนด","tape":"44","teacher":"อ.ผศ. พนมไพร ไชยยงค์","live":false},{"date":"ส. 5 ก.ย.69","time":"12.30 - 13.00 น.","topic":"1.2.05 เกี่ยวกับลมหายใจ","tape":"44.51","teacher":"อ. วิไลวรรณ จำรูญนิรันดร์","live":false},{"date":"ส. 5 ก.ย.69","time":"15.00 - 15.30 น.","topic":"1.2.06 เกี่ยวกับอุบาย","tape":"40.04","teacher":"อ. รัชดาพรรณ สาระศาลิน","live":false},{"date":"อา. 6 ก.ย.69","time":"09.00 -09.30 น.","topic":"1.2.07 เกี่ยวกับอารมณ์","tape":"42.09","teacher":"อ.พญ. อรัญญา กัลยาณพจน์พร","live":false},{"date":"อา. 6 ก.ย.69","time":"13.00 - 13.30 น.","topic":"1.2.08 เกี่ยวกับกระแส","tape":"41.07","teacher":"อ. อรกัญญา วรรณะ","live":false},{"date":"อา. 6 ก.ย.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 12 ก.ย.69","time":"09.00 - 09.30 น.","topic":"1.3.01 การบริกรรม  คือ นึกพุทโธ ฯลฯ","tape":"40.36","teacher":"อ. ธนิดา ธนาวัชรกิจโชติ","live":false},{"date":"ส. 12 ก.ย.69","time":"12.30 - 13.00 น.","topic":"1.3.02 การบริกรรมเป็นเพียงเบื้องต้น","tape":"42.46","teacher":"อ. วารี เอกสาร","live":false},{"date":"ส. 12 ก.ย.69","time":"15.00 - 15.30 น.","topic":"1.3.03 การบริกรรมเป็นความจำเป็น","tape":"42.02","teacher":"อ. ณรงค์พร วัดพ่วง","live":false},{"date":"อา. 13 ก.ย.69","time":"09.00 -09.30 น.","topic":"1.3.04 การไม่บริกรรม กำหนดความหยุด","tape":"44.01","teacher":"อ. บุญเลิศ สุภาผา","live":false},{"date":"อา. 13 ก.ย.69","time":"13.00 - 13.30 น.","topic":"1.3.05 การผ่อนลมหายใจในขณะกำหนดความหยุด","tape":"42.3","teacher":"อ. ชนันต์ธร ฉายหิรัญวรชัย","live":false},{"date":"อา. 13 ก.ย.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 19 ก.ย.69","time":"09.00 - 09.30 น.","topic":"1.3.06 การบริกรรม เปรียบด้วยเด็กอ่อน","tape":"42.58","teacher":"อ. วรางค์ศิริ โกมลประเสริฐ","live":false},{"date":"ส. 19 ก.ย.69","time":"12.30 - 13.00 น.","topic":"1.3.07 การวางจิตขณะบริกรรม","tape":"41.29","teacher":"อ. อุษณี เจนกิจการ","live":false},{"date":"ส. 19 ก.ย.69","time":"15.00 - 15.30 น.","topic":"1.3.08 การวัดผลของการบริกรรม","tape":"44.04","teacher":"อ. จันทร์ทิมา สว่างเนตร","live":false},{"date":"อา. 20 ก.ย.69","time":"09.00 -09.30 น.","topic":"1.4.01 ความเจ็บปวด เมื่อย เหนื่อย หิว","tape":"42.35","teacher":"อ. ประสิทธิ์พร สืบสุข","live":false},{"date":"อา. 20 ก.ย.69","time":"13.00 - 13.30 น.","topic":"1.4.02 ความปริวิตก","tape":"41.08","teacher":"อ. ดวงบงกช เจียรนันทจิต","live":false},{"date":"อา. 20 ก.ย.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 26 ก.ย.69","time":"09.00 - 09.30 น.","topic":"1.4.03 ความกระวนกระวาย","tape":"43.46","teacher":"อ. สมร จงสมจิตร","live":false},{"date":"ส. 26 ก.ย.69","time":"12.30 - 13.00 น.","topic":"1.4.04 ความหงุดหงิด","tape":"43.58","teacher":"อ. พลอยณภัทร ปานฟอง","live":false},{"date":"ส. 26 ก.ย.69","time":"15.00 - 15.30 น.","topic":"1.4.05 อาการกิริยาเจ็บคัน โดยไม่มีเหตุผล","tape":"42.28","teacher":"อ. สุนีรัตน์ วิภาพรรณ","live":false},{"date":"อา. 27 ก.ย.69","time":"09.00 -09.30 น.","topic":"1.4.06 ความลังเลสงสัย","tape":"43.59","teacher":"อ. กัญญาพร สุทธิพันธ์","live":false},{"date":"อา. 27 ก.ย.69","time":"13.00 - 13.30 น.","topic":"1.4.07 ความโลภอยากได้เร็ว","tape":"42.37","teacher":"อ. ณรงค์พร วัดพ่วง","live":false},{"date":"อา. 27 ก.ย.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 3 ต.ค.69","time":"09.00 - 09.30 น.","topic":"2.1.01 ลักษณะของสมาธิ","tape":"44.34","teacher":"","live":true},{"date":"ส. 3 ต.ค.69","time":"12.30 - 13.00 น.","topic":"2.1.02 ขั้นตอนของสมาธิ","tape":"41.43","teacher":"อ. รัชดาพรรณ สาระศาลิน","live":false},{"date":"ส. 3 ต.ค.69","time":"15.00 - 15.30 น.","topic":"2.1.03 คุณสมบัติของสมาธิ","tape":"43.2","teacher":"อ. อนันต์ มุจลินทร์","live":false},{"date":"อา. 4 ต.ค.69","time":"","topic":"กิจกรรมสัมพันธ์ครั้งที่ 1","tape":"","teacher":"","live":false},{"date":"ส. 10 ต.ค.69","time":"09.00 - 09.30 น.","topic":"2.1.04 การวัดผลของสมาธิ","tape":"43.32","teacher":"อ. จุไรรัตน์ ระวิพงษ์","live":false},{"date":"ส. 10 ต.ค.69","time":"12.30 - 13.00 น.","topic":"2.1.05 ประโยชน์ของสมาธิ","tape":"33.14","teacher":"อ. อุดมพร รักการดี","live":false},{"date":"ส. 10 ต.ค.69","time":"15.00 - 15.30 น.","topic":"2.1.06 สมาธิตื้น","tape":"17.33","teacher":"อ. อุุบลวรรณ ขำขจร","live":false},{"date":"อา. 11 ต.ค.69","time":"09.00 -09.30 น.","topic":"2.1.07 สมาธิลึก","tape":"35.23","teacher":"อ. พสิษฐ์ โอทอง","live":false},{"date":"อา. 11 ต.ค.69","time":"13.00 - 13.30 น.","topic":"2.1.08 อาการของสมาธิ","tape":"43.2","teacher":"อ. จิรพา เรนเรือง","live":false},{"date":"อา. 11 ต.ค.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 17 ต.ค.69","time":"09.00 - 09.30 น.","topic":"2.1.09 การเพิ่มของสมาธิ","tape":"44.25","teacher":"อ. กล้ายุทธ ฉัตรชินวุฒิ","live":false},{"date":"ส. 17 ต.ค.69","time":"12.30 - 13.00 น.","topic":"2.1.10 หนทางให้สมาธิเสื่อม","tape":"40.34","teacher":"อ. กฤติญา พรหมผลิน","live":false},{"date":"ส. 17 ต.ค.69","time":"15.00 - 15.30 น.","topic":"2.1.11 อาทิสมานกายกับสมาธิ","tape":"44.38","teacher":"อ. กัญญารัศมิ์ ตันประเสริฐ","live":false},{"date":"อา. 18 ต.ค.69","time":"09.00 -09.30 น.","topic":"2.1.12 สมาธิกับการแสดงฤทธิ์","tape":"44.39","teacher":"อ. นพรัตน์ เอี่ยมอดุง","live":false},{"date":"อา. 18 ต.ค.69","time":"13.00 - 13.30 น.","topic":"2.1.13 สมาธิกับการรักษาโรค","tape":"32.1","teacher":"อ. สมศักดิ์ วงโสรถ","live":false},{"date":"อา. 18 ต.ค.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 24 ต.ค.69","time":"09.00 - 09.30 น.","topic":"2.1.14 สมาธิกับการรวมคณะ","tape":"41.41","teacher":"อ. งามวิภา ศิวพัสธนรัฐฐ์","live":false},{"date":"ส. 24 ต.ค.69","time":"12.30 - 13.00 น.","topic":"2.1.15 สมาธิกับการหลงผิด","tape":"41.42","teacher":"อ. พรทัศน์ สมัครราช","live":false},{"date":"ส. 24 ต.ค.69","time":"15.00 - 15.30 น.","topic":"2.1.16 สมาธิกับการควบคุมอารมณ์","tape":"44.41","teacher":"อ. ดวงบงกช เจียรนันทจิต","live":false},{"date":"อา. 25 ต.ค. 69","time":"09.00 -09.30 น.","topic":"2.1.17 สมาธิกับการงาน","tape":"44.18","teacher":"อ. วีระ ร่มโพธิ์ภักดิ์","live":false},{"date":"อา. 25 ต.ค. 69","time":"13.00 - 13.30 น.","topic":"2.1.18 สมาธิกับการเรียน","tape":"44.27","teacher":"อ. อโนทัย ร่มโพธิ์ภักดิ์","live":false},{"date":"อา. 25 ต.ค. 69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 31 ต.ค. 69","time":"09.00 - 09.30 น.","topic":"2.2.01 ลักษณะของฌาน","tape":"30.49","teacher":"อ. พรทิพย์ พรมเกตุ","live":false},{"date":"ส. 31 ต.ค. 69","time":"12.30 - 13.00 น.","topic":"2.2.02 ขั้นตอนของฌาน","tape":"34.34","teacher":"อ. ศิริพร กลั่นบุศย์","live":false},{"date":"ส. 31 ต.ค. 69","time":"15.00 - 15.30 น.","topic":"2.2.03 คุณสมบัติของฌาน","tape":"41.38","teacher":"อ.ว่าที่ ร.ต. จตุพร ศรีสมบูรณ์","live":false},{"date":"อา. 1 พ.ย. 69","time":"09.00 -09.30 น.","topic":"2.2.04 การวัดผลของฌาน","tape":"43.35","teacher":"อ. กลย์ทิส วงศ์โสภณศิริ","live":false},{"date":"อา. 1 พ.ย. 69","time":"13.00 - 13.30 น.","topic":"2.2.05 ความตื้นของฌาน","tape":"43.27","teacher":"อ. ชลธิชา ธารจิราธนากร","live":false},{"date":"อา. 1 พ.ย. 69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 7 พ.ย.69","time":"09.00 - 09.30 น.","topic":"2.2.06 ความลึกของฌาน","tape":"44.51","teacher":"อ. ธนิดา ธนาวัชรกิจโชติ","live":false},{"date":"ส. 7 พ.ย.69","time":"12.30 - 13.00 น.","topic":"2.2.07 ประโยชน์ของฌาน","tape":"43.15","teacher":"อ. พนารัตน์ บุญจีน","live":false},{"date":"ส. 7 พ.ย.69","time":"15.00 - 15.30 น.","topic":"2.2.08 อาการของฌาน","tape":"44.2","teacher":"อ. จิระศักดิ์ เจริญพิบูลย์","live":false},{"date":"อา. 8 พ.ย.69","time":"","topic":"หยุดเรียน งานทอดกฐินพระราชทาน วัดธรรมมงคล","tape":"","teacher":"","live":false},{"date":"ส. 14 พ.ย.69","time":"09.00 - 09.30 น.","topic":"2.2.09 การเพิ่มของฌาน","tape":"44.33","teacher":"อ. สุพิศ โล่ห์ประธาน","live":false},{"date":"ส. 14 พ.ย.69","time":"12.30 - 13.00 น.","topic":"2.2.10 ความเสื่อมของฌาน","tape":"42.16","teacher":"อ. เทริดพงษ์ สหตรงจิตร","live":false},{"date":"ส. 14 พ.ย.69","time":"15.00 - 15.30 น.","topic":"2.2.11 อาทิสมานกายกับฌาน","tape":"44.14","teacher":"อ. รมย์วลัย พันธธนนันท์","live":false},{"date":"อา. 15 พ.ย. 69","time":"09.00 -09.30 น.","topic":"2.3.01 ลักษณะของญาณ","tape":"43.35","teacher":"อ. กองแก้ว สรวมนาม","live":false},{"date":"อา. 15 พ.ย. 69","time":"13.00 - 13.30 น.","topic":"2.3.02 ขั้นตอนของญาณ","tape":"44.34","teacher":"อ. อุษณี เจนกิจการ","live":false},{"date":"อา. 15 พ.ย. 69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 21 พ.ย.69","time":"09.00 - 09.30 น.","topic":"2.3.03 คุณสมบัติของญาณ","tape":"44.57","teacher":"อ.พญ. วิไลพร สกุลพิพัฒน์ศิลป์","live":false},{"date":"ส. 21 พ.ย.69","time":"12.30 - 13.00 น.","topic":"2.3.04 การวัดผลของญาณ","tape":"43.1","teacher":"อ.พญ. ศรันยา เดียววัฒนวิวัฒน์","live":false},{"date":"ส. 21 พ.ย.69","time":"15.00 - 15.30 น.","topic":"2.3.05 ประโยชน์ของญาณ","tape":"44.57","teacher":"อ. เจริญ อิ่มพันธุ์แบน","live":false},{"date":"อา. 22 พ.ย. 69","time":"09.00 -09.30 น.","topic":"2.3.06 ความตื้นของญาณ","tape":"44.57","teacher":"อ. ชลธิชา ธารจิราธนากร","live":false},{"date":"อา. 22 พ.ย. 69","time":"13.00 - 13.30 น.","topic":"2.3.07 ความลึกของญาณ","tape":"43.52","teacher":"อ. รสริน เกอเรโร่","live":false},{"date":"อา. 22 พ.ย. 69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 28 พ.ย.69","time":"09.00 - 09.30 น.","topic":"2.3.08 อาการของญาณ","tape":"45","teacher":"อ. สัณณ์ภณ ตะพังพินิจการ","live":false},{"date":"ส. 28 พ.ย.69","time":"12.30 - 13.00 น.","topic":"3.1.01 สิ่งที่ควรรู้เรื่องวิปัสสนา","tape":"29.58","teacher":"","live":true},{"date":"ส. 28 พ.ย.69","time":"15.00 - 15.30 น.","topic":"3.1.02 การเกิดขึ้นของวิปัสสนา","tape":"21.23","teacher":"อ. จันทร์ทิมา สว่างเนตร","live":false},{"date":"อา. 29 พ.ย. 69","time":"","topic":"กิจกรรมสัมพันธ์ครั้งที่ 2","tape":"","teacher":"","live":false},{"date":"ส. 5 ธ.ค.69","time":"","topic":"หยุดเรียน วันพ่อแห่งชาติ","tape":"","teacher":"","live":false},{"date":"อา. 6 ธ.ค.69","time":"09.00 -09.30 น.","topic":"3.1.03 ความแตกต่างระหว่างสมถะ-วิปัสสนา","tape":"17.54","teacher":"อ. อุบลวรรณ ขำขจร","live":false},{"date":"อา. 6 ธ.ค.69","time":"13.00 - 13.30 น.","topic":"3.1.04 ความสำคัญของสมถะ - วิปัสสนา","tape":"29.59","teacher":"อ. สุรสีห์ ผดุงผล","live":false},{"date":"อา. 6 ธ.ค.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 12 ธ.ค.69","time":"09.00 - 09.30 น.","topic":"3.1.05 ความหมายของสมถะ - วิปัสสนา","tape":"22.2","teacher":"อ. ประวร ทองสีสังข์","live":false},{"date":"ส. 12 ธ.ค.69","time":"12.30 - 13.00 น.","topic":"3.1.06 จุดมุ่งหมายของสมถะ - วิปัสสนา","tape":"18.11","teacher":"อ. กริณ รัตนเทวาภรณ์","live":false},{"date":"ส. 12 ธ.ค.69","time":"15.00 - 15.30 น.","topic":"3.1.07 แผนผังสมถะ - วิปัสสนา","tape":"30.02","teacher":"อ. นีรนารถ โรจน์รัตนพล","live":false},{"date":"อา. 13 ธ.ค.69","time":"09.00 -09.30 น.","topic":"3.1.08 จุดเริ่มแรกของวิปัสสนา","tape":"21.47","teacher":"อ. วรางค์ศิริ โกมลประเสริฐ","live":false},{"date":"อา. 13 ธ.ค.69","time":"13.00 - 13.30 น.","topic":"3.1.09 ความช้าเร็วที่เกิดของวิปัสสนา","tape":"26.01","teacher":"อ. พรทิพย์ พรมเกตุ","live":false},{"date":"อา. 13 ธ.ค.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 19 ธ.ค.69","time":"09.00 - 09.30 น.","topic":"3.1.10 กิริยาจิตของวิปัสสนา","tape":"21.42","teacher":"อ. ภัคศิฏ์กาญจน์ วุฒิประสิทธิ์","live":false},{"date":"ส. 19 ธ.ค.69","time":"12.30 - 13.00 น.","topic":"3.1.11 ความลักลั่นของวิปัสสนา","tape":"23.48","teacher":"อ. บุญเลิศ สุภาผา","live":false},{"date":"ส. 19 ธ.ค.69","time":"15.00 - 15.30 น.","topic":"3.1.12 ส่วนผสมของวิปัสสนา","tape":"24.13","teacher":"อ. วารี เอกสาร","live":false},{"date":"อา. 20 ธ.ค.69","time":"09.00 -09.30 น.","topic":"3.1.13 ความเป็นไปได้แห่งวิปัสสนา","tape":"21.05","teacher":"อ. กฤษณ์วัชร์ ปาปะกัง","live":false},{"date":"อา. 20 ธ.ค.69","time":"13.00 - 13.30 น.","topic":"3.1.14 ความเป็นเลิศของวิปัสสนา","tape":"28.27","teacher":"อ. กฤติญา พรหมผลิน","live":false},{"date":"อา. 20 ธ.ค.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 26 ธ.ค.69","time":"09.00 - 09.30 น.","topic":"3.1.15 พระอภิธรรมกับวิปัสสนา","tape":"27.49","teacher":"อ. อนันต์ มุจลินทร์","live":false},{"date":"ส. 26 ธ.ค.69","time":"12.30 - 13.00 น.","topic":"3.1.16 วิปัสสนูปกิเลส","tape":"27.15","teacher":"อ. รุ่งลลิตา หลวงเทพ","live":false},{"date":"ส. 26 ธ.ค.69","time":"15.00 - 15.30 น.","topic":"3.1.17 ฌานกับวิปัสสนา","tape":"19.27","teacher":"อ. กมลวรรณ ศรีละมุล","live":false},{"date":"อา. 27 ธ.ค.69","time":"09.00 -09.30 น.","topic":"3.1.18 ชวนะจิตของวิปัสสนา","tape":"23.58","teacher":"อ.ว่าที่ ร.ต. จตุพร ศรีสมบูรณ์","live":false},{"date":"อา. 27 ธ.ค.69","time":"13.00 - 13.30 น.","topic":"3.1.19 มีความจำเป็นอย่างไรแก่บุคคลใดในวิปัสสนา","tape":"29.47","teacher":"อ. อรกัญญา วรรณะ","live":false},{"date":"อา. 27 ธ.ค.69","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส.2 - อา.3 ม.ค.70","time":"","topic":"หยุดเรียน เทศกาลปีใหม่","tape":"","teacher":"","live":false},{"date":"ศ.8 - จ. 11 ม.ค. 70","time":"","topic":"หยุดเรียน งานประจำปี สวดลักขี บวชชีหมื่นคน","tape":"","teacher":"","live":false},{"date":"ส. 16 ม.ค.70","time":"09.00 - 09.30 น.","topic":"3.1.20 ชาวโลกกับวิปัสสนา","tape":"17.54","teacher":"อ. พนารัตน์ บุญจีน","live":false},{"date":"ส. 16 ม.ค.70","time":"12.30 - 13.00 น.","topic":"3.2.01 ปฐมสาสมาธิ","tape":"19.2","teacher":"อ. ประไพ เปียสนิท","live":false},{"date":"ส. 16 ม.ค.70","time":"15.00 - 15.30 น.","topic":"3.2.02 วิทิสาสมาธิ","tape":"37.11","teacher":"อ. อภิภาดา จานทองธิติ","live":false},{"date":"อา. 17 ม.ค.70","time":"09.00 -09.30 น.","topic":"3.2.03 ชินนสาสมาธิ","tape":"37.47","teacher":"อ. ศิริพร กลั่นบุศย์","live":false},{"date":"อา. 17 ม.ค.70","time":"13.00 - 13.30 น.","topic":"3.2.04 นิรสาสมาธิ","tape":"11.51","teacher":"อ. รุ่งลลิตา หลวงเทพ","live":false},{"date":"อา. 17 ม.ค.70","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 23 ม.ค.70","time":"09.00 - 09.30 น.","topic":"3.2.05 ยุวะสาสมาธิ","tape":"44.25","teacher":"อ. ประสิทธิ์พร สืบสุข","live":false},{"date":"ส. 23 ม.ค.70","time":"12.30 - 13.00 น.","topic":"3.2.06 ปุริสาสมาธิ","tape":"22.38","teacher":"อ. ประไพ เปียสนิท","live":false},{"date":"ส. 23 ม.ค.70","time":"15.00 - 15.30 น.","topic":"3.2.07 คณะสาสมาธิ","tape":"28.24","teacher":"อ. รสริน เกอเรโร่","live":false},{"date":"อา. 24 ม.ค. 70","time":"09.00 -09.30 น.","topic":"3.2.08 อาจาริยสาสมาธิ","tape":"24.55","teacher":"อ. อิทธิมนต์ อ่าวสินธุ์ศิริ","live":false},{"date":"อา. 24 ม.ค. 70","time":"13.00 - 13.30 น.","topic":"3.2.09 อัตถะสาสมาธิ","tape":"28.41","teacher":"อ. จิระศักดิ์ เจริญพิบูลย์","live":false},{"date":"อา. 24 ม.ค. 70","time":"15.30 - 16.00 น.","topic":"สวดมนต์ทำวัตรเช้าหรือทำวัตรเย็น","tape":"","teacher":"","live":false},{"date":"ส. 30 ม.ค.70","time":"09.00 - 09.30 น.","topic":"นักศึกษากล่าวแสดงความรู้สึก","tape":"","teacher":"","live":false},{"date":"ส. 30 ม.ค.70","time":"12.30 - 13.00 น.","topic":"นักศึกษากล่าวแสดงความรู้สึก","tape":"","teacher":"","live":false},{"date":"ส. 30 ม.ค.70","time":"15.00 - 15.30 น.","topic":"นักศึกษากล่าวแสดงความรู้สึก","tape":"","teacher":"","live":false},{"date":"อา. 31 ม.ค.70","time":"","topic":"กิจกรรมสัมพันธ์ครั้งที่ 3","tape":"","teacher":"","live":true},{"date":"อา. 31 ม.ค.70","time":"","topic":"พิธีปัจฉิมนิเทศ / บันทึกบทท้าย / ประกาศรายชื่อผู้มีสิทธิ์สอบ","tape":"","teacher":"","live":false},{"date":"จ. 1 ก.พ. - ส. 6 ก.พ.70","time":"","topic":"ปิดเรียนเพื่อเตรียมตัวสอบ","tape":"","teacher":"","live":false},{"date":"อา. 7 ก.พ.70","time":"","topic":"นักศึกษาครูสมาธิ รุ่นที่ 56 สอบภาคทฤษฎี / ปฏิบัติ จบหลักสูตร","tape":"","teacher":"","live":true},{"date":"อา. 14 ก.พ.70","time":"","topic":"ปฐมนิเทศนักศึกษาครูสมาธิรุ่นที่ 57","tape":"","teacher":"","live":true}]
+;
+
+const monthMap = {'ม.ค.':'มกราคม','ก.พ.':'กุมภาพันธ์','มี.ค.':'มีนาคม','เม.ย.':'เมษายน','พ.ค.':'พฤษภาคม','มิ.ย.':'มิถุนายน','ก.ค.':'กรกฎาคม','ส.ค.':'สิงหาคม','ก.ย.':'กันยายน','ต.ค.':'ตุลาคม','พ.ย.':'พฤศจิกายน','ธ.ค.':'ธันวาคม'};
+
+function getMonthKey(dateStr){
+  for(const k of Object.keys(monthMap)){
+    if(dateStr.includes(k)) return k;
+  }
+  return '';
+}
+
+function extractCode(topic){
+  const m = topic.match(/^(\d\.\d\.\d{2})\s*(.*)$/);
+  if(m) return {code:m[1], rest:m[2]};
+  return {code:null, rest:topic};
+}
+
+// ---- stats ----
+const totalSessions = DATA.length;
+const liveCount = DATA.filter(d=>d.live).length;
+const teachers = new Set(DATA.filter(d=>d.teacher).map(d=>d.teacher));
+const dateSet = new Set(DATA.map(d=>d.date));
+
+document.getElementById('statsBar').innerHTML = `
+  <div class="stat"><b>${totalSessions}</b><span>รายการทั้งหมด</span></div>
+  <div class="stat"><b>${dateSet.size}</b><span>วันเรียน</span></div>
+  <div class="stat"><b>${teachers.size}</b><span>อาจารย์ผู้บรรยาย</span></div>
+  <div class="stat"><b>${liveCount}</b><span>ถ่ายทอดสด LIVE</span></div>
+`;
+
+const searchInput = document.getElementById('searchInput');
+const clearBtn = document.getElementById('clearBtn');
+const resultsEl = document.getElementById('results');
+const resultCountEl = document.getElementById('resultCount');
+const chips = document.querySelectorAll('.chip[data-filter]');
+const teacherToggle = document.getElementById('teacherToggle');
+const teacherPanel = document.getElementById('teacherPanel');
+const teacherGrid = document.getElementById('teacherGrid');
+const teacherPanelCount = document.getElementById('teacherPanelCount');
+const activeTeacherBar = document.getElementById('activeTeacherBar');
+const activeTeacherName = document.getElementById('activeTeacherName');
+const clearTeacherBtn = document.getElementById('clearTeacherBtn');
+let activeFilter = 'all';
+let selectedTeacher = null;
+
+// ---- build teacher directory (ตารางรายชื่ออาจารย์) ----
+const teacherCounts = {};
+DATA.forEach(d=>{ if(d.teacher){ teacherCounts[d.teacher] = (teacherCounts[d.teacher]||0)+1; } });
+const teacherList = Object.keys(teacherCounts).sort((a,b)=>a.localeCompare(b,'th'));
+teacherPanelCount.textContent = `${teacherList.length} ท่าน`;
+teacherGrid.innerHTML = teacherList.map(name=>
+  `<div class="teacher-item" data-teacher="${escapeHtmlAttr(name)}">
+     <span>${escapeHtml(name)}</span>
+     <span class="n">${teacherCounts[name]}</span>
+   </div>`
+).join('');
+
+function escapeHtmlAttr(s){ return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
+
+teacherToggle.addEventListener('click', ()=>{
+  teacherPanel.classList.toggle('open');
+  teacherToggle.classList.toggle('active');
+});
+
+teacherGrid.addEventListener('click', (e)=>{
+  const item = e.target.closest('.teacher-item');
+  if(!item) return;
+  const name = item.dataset.teacher;
+  selectTeacher(name);
+});
+
+function selectTeacher(name){
+  selectedTeacher = name;
+  document.querySelectorAll('.teacher-item').forEach(el=>{
+    el.classList.toggle('selected', el.dataset.teacher === name);
+  });
+  activeTeacherBar.style.display = 'flex';
+  activeTeacherName.textContent = name;
+  searchInput.value = '';
+  render();
+}
+
+clearTeacherBtn.addEventListener('click', ()=>{
+  selectedTeacher = null;
+  document.querySelectorAll('.teacher-item').forEach(el=>el.classList.remove('selected'));
+  activeTeacherBar.style.display = 'none';
+  render();
+});
+
+function highlight(text, q){
+  if(!q) return escapeHtml(text);
+  const esc = escapeHtml(text);
+  const escQ = escapeHtml(q);
+  try{
+    const re = new RegExp('('+escQ.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+    return esc.replace(re, '<mark>$1</mark>');
+  }catch(e){ return esc; }
+}
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function render(){
+  const q = searchInput.value.trim();
+  clearBtn.classList.toggle('show', q.length>0);
+
+  let filtered = DATA.filter(d=>{
+    if(selectedTeacher) return d.teacher === selectedTeacher;
+    if(activeFilter==='live' && !d.live) return false;
+    if(activeFilter==='teacher' && !d.teacher) return false;
+    if(!q) return true;
+    const hay = (d.topic+' '+d.teacher).toLowerCase();
+    return hay.includes(q.toLowerCase());
+  });
+
+  resultCountEl.innerHTML = selectedTeacher
+    ? `อาจารย์ท่านนี้สอน <b>${filtered.length}</b> รายการ`
+    : (q || activeFilter!=='all'
+      ? `พบ <b>${filtered.length}</b> รายการ จากทั้งหมด ${totalSessions} รายการ`
+      : `แสดงทั้งหมด <b>${totalSessions}</b> รายการ`);
+
+  if(filtered.length===0){
+    resultsEl.innerHTML = `<div class="empty-state">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <p>ไม่พบรายการที่ตรงกับ "${escapeHtml(q)}"</p>
+    </div>`;
+    return;
+  }
+
+  // group by date, preserving original order; add month dividers when month changes
+  let html = '';
+  let lastMonth = null;
+  let i = 0;
+  while(i < filtered.length){
+    const d = filtered[i];
+    const mk = getMonthKey(d.date);
+    if(mk !== lastMonth){
+      html += `<div class="month-label">${monthMap[mk] || ''}</div>`;
+      lastMonth = mk;
+    }
+    // collect consecutive rows with same date
+    const dateKey = d.date;
+    let group = [];
+    while(i < filtered.length && filtered[i].date === dateKey){
+      group.push(filtered[i]);
+      i++;
+    }
+    html += `<div class="day-group"><div class="day-head"><span class="date">${escapeHtml(dateKey)}</span><div class="rule"></div></div>`;
+    for(const s of group){
+      const {code, rest} = extractCode(s.topic);
+      html += `<div class="session ${s.live?'live':''}">
+        <div class="time">${escapeHtml(s.time||'—')}</div>
+        <div>
+          <div class="topic">${code?`<span class="code">${code}</span>`:''}${highlight(rest,q)}</div>
+          ${s.teacher ? `<div class="teacher">👤 ${highlight(s.teacher,q)}</div>` : ''}
+        </div>
+        <div class="meta">
+          ${s.live ? `<span class="badge live">LIVE</span>` : ''}
+          ${s.tape ? `<span class="badge tape">เทป ${escapeHtml(s.tape)}</span>` : ''}
+        </div>
+      </div>`;
+    }
+    html += `</div>`;
+  }
+  resultsEl.innerHTML = html;
+}
+
+searchInput.addEventListener('input', ()=>{
+  if(selectedTeacher){
+    selectedTeacher = null;
+    document.querySelectorAll('.teacher-item').forEach(el=>el.classList.remove('selected'));
+    activeTeacherBar.style.display = 'none';
+  }
+  render();
+});
+clearBtn.addEventListener('click', ()=>{ searchInput.value=''; render(); searchInput.focus(); });
+chips.forEach(c=>{
+  c.addEventListener('click', ()=>{
+    chips.forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    activeFilter = c.dataset.filter;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
